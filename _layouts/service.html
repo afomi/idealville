@@ -5,6 +5,7 @@ layout: default
 {% assign civic_service = site.data.civic.services | where: "id", page.civic_data_id | first %}
 {% assign agency = site.data.civic.agencies | where: "id", civic_service.agency_id | first %}
 {% assign dept = site.data.departments | where: "id", civic_service.agency_id | first %}
+{% include idealville_coverage.html %}
 
 <main class="bg-white">
   <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
@@ -32,48 +33,42 @@ layout: default
       </ol>
     </nav>
 
-    <!-- Header -->
+    <p class="mb-8 text-base text-gray-800">
+      This describes a job a person is trying to get done.
+      {% if idealville_service_slugs contains page.slug %}
+      <a
+        href="https://idealville.org/services/{{ page.slug }}"
+        class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+      >Idealville</a>
+      is where a person does it.
+      {% else %}
+      Idealville does not publish this service.
+      {% endif %}
+    </p>
+
     <header class="border-b border-gray-200 pb-8">
-      <p class="text-sm font-medium text-gray-700 uppercase tracking-wide">
-        User needs
+      <p class="text-sm font-bold uppercase tracking-wide text-gray-700">
+        Job to be done
       </p>
+      {% if page.user_need.i_need_to %}
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        I need to {{ page.user_need.i_need_to }}
+      </h1>
+      <p class="mt-4 text-lg text-gray-900">
+        As a {{ page.user_need.as_a }}.
+      </p>
+      <p class="mt-2 text-lg text-gray-900">
+        So that {{ page.user_need.so_that }}.
+      </p>
+      <p class="mt-4 text-sm text-gray-700">
+        The city calls this page {{ page.title }}.
+      </p>
+      {% else %}
       <h1 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
         {{ page.title }}
       </h1>
+      {% endif %}
     </header>
-
-    <!-- User Need Section -->
-    <section
-      class="mt-10"
-      aria-labelledby="user-need-heading"
-    >
-      <div class="grid gap-8 md:grid-cols-2">
-        <div>
-          <h2
-            id="user-need-heading"
-            class="text-lg font-semibold text-gray-900"
-          >
-            Why is this page on {{ site.data.civic.jurisdiction.name }}?
-          </h2>
-        </div>
-        <div>
-          <p class="text-sm text-gray-700 mb-4">
-            The user need for this page:
-          </p>
-          <div class="space-y-3">
-            <p class="text-lg text-gray-900">
-              As a <strong>{{ page.user_need.as_a }}</strong>
-            </p>
-            <p class="text-lg text-gray-900">
-              I need to <strong>{{ page.user_need.i_need_to }}</strong>
-            </p>
-            <p class="text-lg text-gray-900">
-              So that <strong>{{ page.user_need.so_that }}</strong>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Need is met when -->
     <section
@@ -86,7 +81,7 @@ layout: default
             id="need-met-heading"
             class="text-lg font-semibold text-gray-900"
           >
-            The need is met when the user:
+            The job is done when the person:
           </h2>
         </div>
         <div>
@@ -125,7 +120,7 @@ layout: default
             id="why-heading"
             class="text-lg font-semibold text-gray-900"
           >
-            This service exists because:
+            Why this job involves the city:
           </h2>
         </div>
         <div>
@@ -150,7 +145,7 @@ layout: default
         id="steps-heading"
         class="text-lg font-semibold text-gray-900 mb-6"
       >
-        How to {{ page.title | downcase }}
+        What the person does
       </h2>
       <ol class="space-y-4">
         {% for step in page.steps %}
@@ -183,8 +178,12 @@ layout: default
         id="details-heading"
         class="text-lg font-semibold text-gray-900 mb-6"
       >
-        Service details
+        What the person needs to know
       </h2>
+      <p class="mb-6 text-gray-700">
+        Fee, time, eligibility, and papers.
+        The values are samples a city replaces with its own.
+      </p>
       <dl class="grid gap-4 sm:grid-cols-2">
         {% if civic_service.fees %}
         <div class="rounded-lg border border-gray-200 p-4">
@@ -243,45 +242,38 @@ layout: default
       {% endif %}
     </section>
 
-    <!-- Start service CTA -->
-    <section class="mt-10 pt-10 border-t border-gray-200">
-      <div class="rounded-lg bg-primary-50 p-6">
-        <h2 class="text-lg font-semibold text-gray-900">
-          Ready to get started?
-        </h2>
-        <p class="mt-2 text-gray-700">
-          This service is provided by {{ agency.name }}.
-        </p>
-        <div class="mt-4 flex flex-wrap gap-4">
-          <a
-            href="{% if page.touchpoints.request.intake_form_id %}{{ site.touchpoints_url }}/touchpoints/{{ page.touchpoints.request.intake_form_id }}{% elsif page.touchpoints.request.open311_service_code %}/311/#new-request{% else %}{{ civic_service.url | default: '#' }}{% endif %}"
-            class="inline-flex items-center rounded-md bg-primary-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-600"
-          >
-            Start this service
-            <svg
-              class="ml-2 size-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-              />
-            </svg>
-          </a>
-          {% if dept %}
-          <a
-            href="/departments/{{ dept.slug }}"
-            class="inline-flex items-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
-          >
-            Contact {{ agency.name }}
-          </a>
-          {% endif %}
-        </div>
-      </div>
+    <section class="mt-10 border-t border-gray-200 pt-10">
+      <h2 class="text-lg font-semibold text-gray-900">
+        See the experience
+      </h2>
+      {% if idealville_service_slugs contains page.slug %}
+      <p class="mt-2 text-gray-700">
+        Idealville is where a person does this job.
+      </p>
+      <p class="mt-4">
+        <a
+          href="https://idealville.org/services/{{ page.slug }}"
+          class="inline-flex items-center rounded-md bg-primary-700 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-600"
+        >
+          See it on Idealville
+        </a>
+      </p>
+      {% else %}
+      <p class="mt-2 text-gray-700">
+        Idealville does not publish this service.
+      </p>
+      {% endif %}
+      {% if dept %}
+      <p class="mt-4 text-gray-700">
+        Who helps:
+        <a
+          href="/departments/{{ dept.slug }}"
+          class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+        >
+          {{ agency.name }}
+        </a>
+      </p>
+      {% endif %}
     </section>
 
     <!-- Related services -->
@@ -294,7 +286,7 @@ layout: default
         id="related-heading"
         class="text-lg font-semibold text-gray-900 mb-4"
       >
-        Related services
+        Nearby jobs
       </h2>
       <ul class="space-y-2">
         {% for related_slug in page.related_services %}

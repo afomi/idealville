@@ -2,7 +2,9 @@
 layout: post
 title: "Customizing Your Design"
 date: 2024-02-01
-author: "Your Name"
+author: sample-author
+tags:
+  - design
 excerpt: "Learn how to personalize the colors, typography, and components of your website."
 ---
 

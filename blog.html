@@ -1,16 +1,29 @@
 ---
 layout: default
-title: "News"
+title: "Blog"
 ---
 
 <main class="bg-white">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl">
       <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-        News & Updates
+        Blog
       </h1>
       <p class="mt-4 text-lg text-gray-700">
-        Official announcements from Modular City.
+        A blog is the list of posts.
+      </p>
+      <p class="mt-3 text-lg text-gray-700">
+        A post is one story.
+        An author is the byline.
+        A tag is a word that groups posts.
+      </p>
+      <p class="mt-3 text-lg text-gray-700">
+        The posts below are samples.
+        Idealville publishes its news at
+        <a
+          href="https://idealville.org/blog"
+          class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+        >idealville.org/blog</a>.
       </p>
 
       <div class="mt-12 space-y-12">
@@ -24,11 +37,30 @@ title: "News"
               >
                 {{ post.date | date: "%B %d, %Y" }}
               </time>
-              {% if post.author %}
+              {% assign author = site.data.authors | where: "id", post.author | first %}
+              {% if author %}
+              <span class="text-gray-400">&middot;</span>
+              <a
+                href="/blog/#author-{{ author.id }}"
+                class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+              >{{ author.name }}</a>
+              {% elsif post.author %}
               <span class="text-gray-400">&middot;</span>
               <span class="text-gray-700">{{ post.author }}</span>
               {% endif %}
             </div>
+            {% if post.tags.size > 0 %}
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {% for tag in post.tags %}
+              <li>
+                <a
+                  href="/blog/#tag-{{ tag | slugify }}"
+                  class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+                >{{ tag }}</a>
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
             <div class="group relative max-w-xl">
               <h2 class="mt-3 text-xl font-semibold text-gray-900 group-hover:text-primary-800">
                 <a href="{{ post.url | relative_url }}">
@@ -57,6 +89,65 @@ title: "News"
       <p class="mt-12 text-gray-700">
         No posts yet.
       </p>
+      {% endif %}
+
+      {% if site.data.authors.size > 0 %}
+      <section
+        class="mt-16"
+        aria-labelledby="authors-heading"
+      >
+        <h2
+          id="authors-heading"
+          class="text-2xl font-bold text-gray-900"
+        >
+          Authors
+        </h2>
+        <ul class="mt-4 space-y-4">
+          {% for author in site.data.authors %}
+          <li id="author-{{ author.id }}">
+            <p class="font-bold text-gray-900">
+              {{ author.name }}
+            </p>
+            <p class="mt-1 text-gray-700">
+              {{ author.role }}
+            </p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if site.tags.size > 0 %}
+      <section
+        class="mt-16"
+        aria-labelledby="tags-heading"
+      >
+        <h2
+          id="tags-heading"
+          class="text-2xl font-bold text-gray-900"
+        >
+          Tags
+        </h2>
+        <ul class="mt-4 space-y-6">
+          {% for tag in site.tags %}
+          <li id="tag-{{ tag[0] | slugify }}">
+            <p class="font-bold text-gray-900">
+              {{ tag[0] }}
+            </p>
+            <ul class="mt-2 space-y-1">
+              {% for tagged in tag[1] %}
+              <li>
+                <a
+                  href="{{ tagged.url | relative_url }}"
+                  class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+                >{{ tagged.title }}</a>
+              </li>
+              {% endfor %}
+            </ul>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
       {% endif %}
     </div>
   </div>

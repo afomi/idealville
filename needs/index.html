@@ -1,0 +1,112 @@
+---
+layout: default
+title: "User needs"
+description: "The jobs a person brings to a city website. Idealville is where a person does them. Components are how a city meets them."
+permalink: /needs/
+---
+
+{% include idealville_coverage.html %}
+
+<main class="bg-white">
+  <section class="border-b border-slate-200 bg-slate-950 text-white">
+    <div class="mx-auto max-w-5xl px-6 py-12 lg:px-8 lg:py-16">
+      <p class="text-sm font-bold uppercase tracking-widest text-slate-200">
+        User needs
+      </p>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+        What a person is trying to get done
+      </h1>
+      <p class="mt-5 max-w-3xl text-lg text-slate-200">
+        A user need is a job in a life.
+      </p>
+      <p class="mt-3 max-w-3xl text-lg text-slate-200">
+        These jobs are common everywhere, so a city website has to meet them.
+      </p>
+      <p class="mt-3 max-w-3xl text-lg text-slate-200">
+        <a
+          href="/components/"
+          class="font-bold text-white underline underline-offset-4 hover:text-slate-200"
+        >Components</a>
+        are the parts a city reuses to meet a need.
+        <a
+          href="https://idealville.org/"
+          class="font-bold text-white underline underline-offset-4 hover:text-slate-200"
+        >Idealville</a>
+        is where a person does the job.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-6 py-14 lg:px-8">
+    {% assign life_order = "transportation|utilities|payments_taxes|permits_licenses|recreation|records_documents|elections_voting" | split: "|" %}
+
+    {% for category in life_order %}
+    {% assign in_category = site.data.civic.services | where: "category", category %}
+    {% if in_category.size > 0 %}
+    <section
+      id="{{ category }}"
+      class="mt-14 scroll-mt-24 first:mt-0"
+      aria-labelledby="need-{{ category }}"
+    >
+      <h2
+        id="need-{{ category }}"
+        class="text-2xl font-bold text-slate-950"
+      >
+        {% case category %}
+        {% when "transportation" %}
+        Getting around
+        {% when "utilities" %}
+        At home and on the block
+        {% when "payments_taxes" %}
+        Paying what is owed
+        {% when "permits_licenses" %}
+        Opening a business, or changing a building
+        {% when "recreation" %}
+        Time with other people
+        {% when "records_documents" %}
+        Finding out what happened
+        {% when "elections_voting" %}
+        Taking part in an election
+        {% endcase %}
+      </h2>
+      <ul class="mt-6 space-y-4">
+        {% for service in in_category %}
+        {% assign service_detail = site.data.services | where: "civic_data_id", service.id | first %}
+        <li class="rounded-lg border border-slate-200 p-5">
+          <h3 class="text-lg font-semibold text-slate-950">
+            {% if service_detail.user_need.i_need_to %}
+            I need to {{ service_detail.user_need.i_need_to }}
+            {% else %}
+            {{ service.name }}
+            {% endif %}
+          </h3>
+          {% if service_detail.user_need.as_a %}
+          <p class="mt-2 text-slate-800">
+            As a {{ service_detail.user_need.as_a }}.
+          </p>
+          <p class="mt-1 text-slate-800">
+            So that {{ service_detail.user_need.so_that }}.
+          </p>
+          {% else %}
+          <p class="mt-2 text-slate-800">
+            {{ service.description }}
+          </p>
+          {% endif %}
+          {% if service_detail and idealville_service_slugs contains service_detail.slug %}
+          <p class="mt-3">
+            <a
+              href="https://idealville.org/services/{{ service_detail.slug }}"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >
+              Do this on Idealville
+            </a>
+          </p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endfor %}
+  </div>
+</main>

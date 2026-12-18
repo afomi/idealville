@@ -20,26 +20,33 @@ title: "Modular City"
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <span class="inline-flex items-center rounded-full bg-primary-50 px-4 py-1 text-sm font-medium text-primary-700 ring-1 ring-inset ring-primary-600/20">
-            Model Civic Website
+            Shared components
           </span>
           <h1 class="mt-6 text-balance text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
             Modular City
           </h1>
           <p class="mt-6 text-pretty text-lg text-gray-700 sm:text-xl/8">
-            A model municipal website demonstrating best practices for civic web presence, open data, and transparent government.
+            Reusable parts for a city website.
+            A user need is a job a person is trying to get done.
+            A component is the part a city reuses to meet it.
+            The sample city is
+            <a
+              href="https://idealville.org/"
+              class="font-semibold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >Idealville</a>.
           </p>
           <div class="mt-10 flex items-center justify-center gap-x-6">
             <a
-              href="/services"
+              href="/needs/"
               class="rounded-md bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
             >
-              City Services
+              User needs
             </a>
             <a
-              href="/calendar"
-              class="text-sm font-semibold text-gray-900 hover:text-primary-800"
+              href="/components/"
+              class="rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
             >
-              Upcoming Events <span aria-hidden="true">&rarr;</span>
+              Components
             </a>
           </div>
         </div>
@@ -52,16 +59,20 @@ title: "Modular City"
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <div class="mx-auto max-w-2xl lg:text-center">
         <h2 class="text-base font-semibold text-primary-800">
-          Quick Access
+          The parts
         </h2>
         <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          What can we help you with?
+          What a component is for
+        </p>
+        <p class="mt-4 text-lg text-gray-700">
+          Each part is shared.
+          The words inside it belong to one city.
         </p>
       </div>
       <div class="mx-auto mt-12 grid max-w-lg gap-6 sm:max-w-none sm:grid-cols-2 lg:grid-cols-4">
         <!-- Permits -->
         <a
-          href="/services#permits_licenses"
+          href="/map/#find"
           class="group relative flex flex-col rounded-lg border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all"
         >
           <div class="flex size-12 items-center justify-center rounded-lg bg-primary-700 text-white group-hover:bg-primary-500">
@@ -80,19 +91,19 @@ title: "Modular City"
             </svg>
           </div>
           <h3 class="mt-4 text-lg font-semibold text-gray-900">
-            Permits & Licenses
+            Find
           </h3>
           <p class="mt-2 text-sm text-gray-700 flex-1">
-            Building permits, business licenses, and special event permits.
+            Search, a directory, and the answer to a common question.
           </p>
           <span class="mt-4 text-sm font-medium text-primary-800 group-hover:text-primary-500">
-            Apply now &rarr;
+            On the component map &rarr;
           </span>
         </a>
 
         <!-- Report Issue -->
         <a
-          href="/311/"
+          href="/map/#tell"
           class="group relative flex flex-col rounded-lg border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all"
         >
           <div class="flex size-12 items-center justify-center rounded-lg bg-primary-700 text-white group-hover:bg-primary-500">
@@ -111,19 +122,19 @@ title: "Modular City"
             </svg>
           </div>
           <h3 class="mt-4 text-lg font-semibold text-gray-900">
-            Report an Issue
+            Tell the city
           </h3>
           <p class="mt-2 text-sm text-gray-700 flex-1">
-            Potholes, streetlight outages, graffiti, and other issues.
+            A request, a comment, and a record of what happened next.
           </p>
           <span class="mt-4 text-sm font-medium text-primary-800 group-hover:text-primary-500">
-            Report now &rarr;
+            On the component map &rarr;
           </span>
         </a>
 
         <!-- Pay Bills -->
         <a
-          href="/services#payments_taxes"
+          href="/map/#record"
           class="group relative flex flex-col rounded-lg border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all"
         >
           <div class="flex size-12 items-center justify-center rounded-lg bg-primary-700 text-white group-hover:bg-primary-500">
@@ -142,19 +153,19 @@ title: "Modular City"
             </svg>
           </div>
           <h3 class="mt-4 text-lg font-semibold text-gray-900">
-            Pay Bills & Taxes
+            Publish a record
           </h3>
           <p class="mt-2 text-sm text-gray-700 flex-1">
-            Property taxes, utility bills, and parking tickets.
+            A document, a bid, a job, and the date someone stood behind it.
           </p>
           <span class="mt-4 text-sm font-medium text-primary-800 group-hover:text-primary-500">
-            Pay online &rarr;
+            On the component map &rarr;
           </span>
         </a>
 
         <!-- Meetings -->
         <a
-          href="/meetings/"
+          href="/map/#follow"
           class="group relative flex flex-col rounded-lg border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-primary-300 transition-all"
         >
           <div class="flex size-12 items-center justify-center rounded-lg bg-primary-700 text-white group-hover:bg-primary-500">
@@ -173,13 +184,13 @@ title: "Modular City"
             </svg>
           </div>
           <h3 class="mt-4 text-lg font-semibold text-gray-900">
-            Meetings & Events
+            Follow a meeting
           </h3>
           <p class="mt-2 text-sm text-gray-700 flex-1">
-            City Council, public hearings, and community events.
+            A calendar, an agenda, and the minutes after the vote.
           </p>
           <span class="mt-4 text-sm font-medium text-primary-800 group-hover:text-primary-500">
-            View meetings &rarr;
+            On the component map &rarr;
           </span>
         </a>
       </div>
@@ -252,10 +263,10 @@ title: "Modular City"
       </div>
       <div class="mt-10 flex flex-wrap justify-center gap-3">
         <a
-          href="/civic-data.json"
+          href="/components/#json-addresses"
           class="rounded-md bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
         >
-          View civic-data.json
+          How a .json address works
         </a>
       </div>
     </div>
@@ -266,24 +277,25 @@ title: "Modular City"
     <div class="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:flex lg:items-center lg:justify-between lg:px-8">
       <div>
         <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          A reference implementation
+          See a whole city
         </h2>
-        <p class="mt-2 text-lg text-primary-100">
-          Fork this template for your own jurisdiction.
+        <p class="mt-2 text-lg text-white">
+          Idealville runs these parts as a sample city.
+          This site keeps the parts.
         </p>
       </div>
       <div class="mt-8 flex gap-x-4 lg:mt-0 lg:shrink-0">
         <a
-          href="https://github.com/civicstudio/modular-city"
+          href="https://idealville.org/"
           class="inline-flex items-center rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-primary-700 shadow-sm hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          View on GitHub
+          See the example
         </a>
         <a
-          href="https://civic.bot"
-          class="inline-flex items-center rounded-md bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-primary-500 hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+          href="https://github.com/civicstudio/modular-city"
+          class="inline-flex items-center rounded-md bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-white hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          Learn about civic.bot
+          View on GitHub
         </a>
       </div>
     </div>

@@ -46,11 +46,11 @@
   },
   {
     "id": "login-panel",
-    "name": "User login",
+    "name": "Sign in",
     "include": "ui/login-panel.html",
     "url": "/login/",
     "status": "visible",
-    "description": "A static sign-in panel for a future resident or staff account workflow. The form intentionally does not authenticate.",
+    "description": "The sign-in pattern. A city places it on its own site. This copy does not check a password. Idealville uses the same panel.",
     "backend_required": true
   }
 ]

@@ -2,7 +2,9 @@
 layout: post
 title: "Getting Started With Your Own Website"
 date: 2024-01-15
-author: "Your Name"
+author: sample-author
+tags:
+  - getting-started
 excerpt: "A beginner's guide to setting up and customizing your personal website using this template."
 ---
 

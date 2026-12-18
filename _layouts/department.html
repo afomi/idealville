@@ -5,6 +5,7 @@ layout: default
 {% assign dept_services = site.data.civic.services | where: "agency_id", page.id %}
 {% assign dept_officials = site.data.civic.officials | where: "agency_id", page.id %}
 {% assign director = dept_officials | where: "type", "appointed" | first %}
+{% include idealville_coverage.html %}
 
 <main class="bg-white">
   <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
@@ -31,6 +32,20 @@ layout: default
         </li>
       </ol>
     </nav>
+
+    <p class="mb-8 text-base text-gray-800">
+      This names who a person meets while doing a job.
+      {% if idealville_department_slugs contains page.slug %}
+      <a
+        href="https://idealville.org/departments/{{ page.slug }}"
+        class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+      >Idealville</a>
+      is where a person meets them.
+      {% else %}
+      Idealville does not publish this department.
+      The jobs can still be described here.
+      {% endif %}
+    </p>
 
     <!-- Header -->
     <header class="border-b border-gray-200 pb-8">
@@ -71,37 +86,54 @@ layout: default
             id="services-heading"
             class="text-xl font-semibold text-gray-900"
           >
-            Services we provide
+            Jobs that bring someone here
           </h2>
           <p class="mt-2 text-gray-700">
-            {{ page.title }} provides {{ dept_services.size }} service{% if dept_services.size > 1 %}s{% endif %} to residents and businesses.
+            Each one is a job to be done, in the person's words.
           </p>
           <ul class="mt-6 space-y-4">
             {% for service in dept_services %}
             {% assign service_detail = site.data.services | where: "civic_data_id", service.id | first %}
-            <li class="rounded-lg border border-gray-200 p-4 hover:shadow-sm transition-shadow">
-              <a
-                href="/services/{{ service_detail.slug | default: '#' }}"
-                class="block"
-              >
-                <h3 class="font-semibold text-gray-900 hover:text-primary-700">
+            <li class="rounded-lg border border-gray-200 p-4">
+              <h3 class="font-semibold text-gray-900">
+                <a
+                  href="/services/{{ service_detail.slug | default: '#' }}"
+                  class="underline decoration-gray-400 underline-offset-4 hover:text-primary-700"
+                >
+                  {% if service_detail.user_need.i_need_to %}
+                  I need to {{ service_detail.user_need.i_need_to }}
+                  {% else %}
                   {{ service.name }}
-                </h3>
-                <p class="mt-1 text-sm text-gray-700">
-                  {{ service.description }}
-                </p>
-                <div class="mt-2 flex flex-wrap gap-3 text-xs text-gray-700">
-                  {% if service.fees %}
-                  <span>{{ service.fees }}</span>
                   {% endif %}
-                  {% if service.online_available %}
-                  <span class="text-success-700 font-medium">Available online</span>
-                  {% endif %}
-                </div>
-              </a>
+                </a>
+              </h3>
+              {% if service_detail.user_need.as_a %}
+              <p class="mt-2 text-sm text-gray-800">
+                As a {{ service_detail.user_need.as_a }}.
+              </p>
+              <p class="mt-1 text-sm text-gray-800">
+                So that {{ service_detail.user_need.so_that }}.
+              </p>
+              {% else %}
+              <p class="mt-1 text-sm text-gray-700">
+                {{ service.description }}
+              </p>
+              {% endif %}
             </li>
             {% endfor %}
           </ul>
+        </section>
+        {% else %}
+        <section aria-labelledby="services-heading">
+          <h2
+            id="services-heading"
+            class="text-xl font-semibold text-gray-900"
+          >
+            Jobs that bring someone here
+          </h2>
+          <p class="mt-2 text-gray-700">
+            No job is listed here yet.
+          </p>
         </section>
         {% endif %}
 
@@ -122,15 +154,18 @@ layout: default
             id="about-heading"
             class="text-xl font-semibold text-gray-900"
           >
-            About this department
+            What a person is told
           </h2>
           <div class="mt-4 prose prose-gray max-w-none">
             <p>
-              {{ page.title }} is responsible for {{ page.description | downcase }} in {{ site.data.civic.jurisdiction.name }}.
+              The city describes this department as {{ page.description | downcase }}.
             </p>
             {% if director %}
             <p>
-              The department is led by {{ director.name }}, {{ director.title }}.
+              A person may be told it is led by {{ director.name }}, {{ director.title }}.
+            </p>
+            <p>
+              That name is sample data.
             </p>
             {% endif %}
           </div>
@@ -139,10 +174,13 @@ layout: default
 
       <!-- Sidebar -->
       <aside class="space-y-8">
-        <!-- Contact card -->
+        <p class="text-sm text-gray-700">
+          How a person reaches them.
+          The values are samples.
+        </p>
         <div class="rounded-lg border border-gray-200 p-6">
           <h3 class="font-semibold text-gray-900">
-            Contact
+            Phone, email, and address
           </h3>
           <dl class="mt-4 space-y-4 text-sm">
             {% if page.phone %}
@@ -187,7 +225,7 @@ layout: default
         {% if page.hours %}
         <div class="rounded-lg border border-gray-200 p-6">
           <h3 class="font-semibold text-gray-900">
-            Hours
+            When a person can reach them
           </h3>
           <dl class="mt-4 space-y-2 text-sm">
             {% if page.hours.weekday == "24 hours" %}
@@ -226,7 +264,7 @@ layout: default
         {% if director %}
         <div class="rounded-lg border border-gray-200 p-6">
           <h3 class="font-semibold text-gray-900">
-            Leadership
+            Who a person may be told is in charge
           </h3>
           <div class="mt-4">
             <p class="font-medium text-gray-900">{{ director.name }}</p>

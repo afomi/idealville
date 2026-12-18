@@ -38,11 +38,30 @@
               <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
                 {{ page.date | date: "%B %d, %Y" }}
               </time>
-              {% if page.author %}
+              {% assign author = site.data.authors | where: "id", page.author | first %}
+              {% if author %}
+              <span>&middot;</span>
+              <a
+                href="{{ '/blog/' | relative_url }}#author-{{ author.id }}"
+                class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+              >{{ author.name }}</a>
+              {% elsif page.author %}
               <span>&middot;</span>
               <span>{{ page.author }}</span>
               {% endif %}
             </div>
+            {% if page.tags.size > 0 %}
+            <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+              {% for tag in page.tags %}
+              <li>
+                <a
+                  href="{{ '/blog/' | relative_url }}#tag-{{ tag | slugify }}"
+                  class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+                >{{ tag }}</a>
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
             <h1 class="mt-4 text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
               {{ page.title }}
             </h1>

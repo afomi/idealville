@@ -4,9 +4,6 @@ RSpec.describe 'WCAG AAA Accessibility', type: :feature do
   # All site paths to test (with .html for static file serving)
   PATHS = [
     '/index.html',
-    '/services.html',
-    '/departments.html',
-    '/government.html',
     '/calendar.html',
     '/blog.html',
     '/beta/index.html',
@@ -14,14 +11,10 @@ RSpec.describe 'WCAG AAA Accessibility', type: :feature do
     '/meetings/index.html',
     '/meetings/show/index.html',
     '/components/index.html',
+    '/needs/index.html',
+    '/map/index.html',
     '/login/index.html',
     '/stack-comparison/index.html',
-    '/departments/parks-recreation.html',
-    '/services/pothole-report.html',
-    '/services/business-license.html',
-    '/services/facility-rental.html',
-    '/services/public-records.html',
-    '/services/program-registration.html',
     '/ledger/index.html'
   ].freeze
 

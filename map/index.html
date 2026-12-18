@@ -1,0 +1,618 @@
+---
+layout: default
+title: "Component map"
+description: "A draft Wardley map of Modular City's components, and what each one depends on."
+permalink: /map/
+map_nodes:
+  - label: "A resident's task"
+    left: "61.36%"
+    top: "8.15%"
+    width: "18.18%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: below
+    align: center
+    where: "Visible, and well understood"
+    depends: "Idealville, or whichever city is using the components"
+    options:
+      - Pay a bill
+      - Report a problem
+      - Follow a meeting
+      - Read a record
+  - label: "Idealville, one city"
+    name: Idealville
+    left: "38.64%"
+    top: "18.52%"
+    width: "20.45%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: below
+    align: center
+    where: "One sample city, custom"
+    depends: "That city's content, and the shared components"
+    options:
+      - Any other city
+  - label: "A city's own content"
+    left: "18.18%"
+    top: "31.11%"
+    width: "22.73%"
+    height: "5.93%"
+    fill: "#fff7ed"
+    tip: below
+    align: start
+    where: "Custom, written per city"
+    depends: "Nothing in this set. The city owns it."
+    options:
+      - Files in git
+      - A content editor
+  - label: Shared components
+    left: "56.82%"
+    top: "31.11%"
+    width: "22.73%"
+    height: "5.93%"
+    fill: "#eff6ff"
+    tip: below
+    align: center
+    where: "Product, the point of this site"
+    depends: '<a href="#find" class="font-bold text-primary-800 underline">Find</a>, <a href="#tell" class="font-bold text-primary-800 underline">Tell the city</a>, <a href="#follow" class="font-bold text-primary-800 underline">Follow a meeting</a>, <a href="#record" class="font-bold text-primary-800 underline">Publish a record</a>, a web page, and plain files'
+    options:
+      - A vendor platform
+      - A custom theme
+  - label: Find
+    row_id: find
+    left: "13.64%"
+    top: "45.93%"
+    width: "14.09%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: below
+    align: start
+    where: Product
+    depends: "Open standards, and the city's own directory"
+    options:
+      - A directory
+      - A search box
+      - A sitemap
+  - label: Tell the city
+    row_id: tell
+    left: "29.55%"
+    top: "45.93%"
+    width: "14.09%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: below
+    align: center
+    where: Product
+    depends: "Touchpoints, for the request and the reply"
+    options:
+      - A phone call
+      - An email
+      - A web form
+  - label: Follow
+    name: Follow a meeting
+    row_id: follow
+    left: "45.45%"
+    top: "45.93%"
+    width: "14.09%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: below
+    align: center
+    where: "Custom, moving toward a product"
+    depends: "Public Registry, for the agenda and the minutes"
+    options:
+      - A PDF agenda
+      - A video of the meeting
+  - label: A record
+    name: Publish a record
+    row_id: record
+    left: "61.36%"
+    top: "45.93%"
+    width: "14.09%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: below
+    align: center
+    where: Product
+    depends: "Open standards, and a reviewed date on the record"
+    options:
+      - A PDF
+      - A database row
+  - label: Web page
+    left: "77.27%"
+    top: "45.93%"
+    width: "14.09%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: below
+    align: end
+    where: Commodity
+    depends: "HTML, and the city's name from its own data"
+    options:
+      - A PDF
+      - A paper notice
+  - label: Public Registry
+    left: "20.45%"
+    top: "62.96%"
+    width: "18.18%"
+    height: "5.93%"
+    fill: "#fff7ed"
+    tip: above
+    align: start
+    where: "Custom, still being built"
+    depends: "The body's own agenda"
+    options:
+      - Legistar
+      - CivicClerk
+      - PrimeGov
+      - A folder of PDFs
+  - label: Touchpoints
+    left: "45.45%"
+    top: "62.96%"
+    width: "18.18%"
+    height: "5.93%"
+    fill: "#f8fafc"
+    tip: above
+    align: center
+    where: "Product, a separate service"
+    depends: "The city's request types"
+    options:
+      - Qualtrics
+      - Medallia
+      - SurveyMonkey
+      - Google Forms
+      - Microsoft Forms
+  - label: Open standards
+    left: "77.27%"
+    top: "62.96%"
+    width: "17.05%"
+    height: "5.93%"
+    fill: "#f0fdf4"
+    tip: above
+    align: end
+    where: Commodity
+    depends: "HTML, JSON, schema.org, Open311, WCAG"
+    options:
+      - A vendor format
+      - A PDF
+  - label: Plain files
+    left: "56.82%"
+    top: "76.30%"
+    width: "15.91%"
+    height: "5.93%"
+    fill: "#f0fdf4"
+    tip: above
+    align: center
+    where: Commodity
+    depends: "A static host"
+    options:
+      - A database
+      - A CMS
+  - label: Static host
+    left: "79.55%"
+    top: "76.30%"
+    width: "14.77%"
+    height: "5.93%"
+    fill: "#f0fdf4"
+    tip: above
+    align: end
+    where: Utility
+    depends: "Nothing this set operates"
+    options:
+      - GitHub Pages
+      - Netlify
+      - Cloudflare Pages
+      - Amazon S3
+---
+
+<main class="bg-white">
+  <section class="border-b border-slate-200 bg-slate-950 text-white">
+    <div class="mx-auto max-w-5xl px-6 py-12 lg:px-8 lg:py-16">
+      <p class="text-sm font-bold uppercase tracking-widest text-slate-200">
+        Draft
+      </p>
+      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+        Component map
+      </h1>
+      <p class="mt-5 max-w-3xl text-lg text-slate-200">
+        A first Wardley map of this component set.
+        The map is a component.
+        The needs it serves are on the
+        <a
+          href="/needs/"
+          class="font-bold text-white underline underline-offset-4 hover:text-slate-200"
+        >User needs</a>
+        page.
+        Higher on the picture is closer to a resident.
+        Further right is more ordinary, and shared by many cities.
+        Further left is written once, for one city.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl space-y-14 px-6 py-14 lg:px-8">
+    <section aria-labelledby="reading-heading">
+      <h2
+        id="reading-heading"
+        class="text-2xl font-bold tracking-tight text-slate-950"
+      >
+        How to read it
+      </h2>
+      <p class="mt-4 text-lg text-slate-800">
+        A resident's task sits at the top, because that is what the site is for.
+      </p>
+      <p class="mt-4 text-lg text-slate-800">
+        The city's own words sit to the left.
+        Every city writes them, and no two cities write the same ones.
+      </p>
+      <p class="mt-4 text-lg text-slate-800">
+        The components sit further right.
+        Search, a request, a meeting, and a public record can be the same part in many cities.
+      </p>
+      <p class="mt-4 text-lg text-slate-800">
+        Standards and the host sit at the right.
+        They are already ordinary.
+      </p>
+      <p class="mt-4 text-lg text-slate-800">
+        <a
+          href="https://idealville.org/"
+          class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+        >Idealville</a>
+        is one city's content on these components.
+        Modular City is the components.
+        An arrow means the thing above depends on the thing below.
+      </p>
+    </section>
+
+    <section aria-labelledby="picture-heading">
+      <h2
+        id="picture-heading"
+        class="text-2xl font-bold tracking-tight text-slate-950"
+      >
+        The picture
+      </h2>
+      <p class="mt-2 text-base text-slate-700">
+        The same chain is in the table under the picture.
+      </p>
+      <p class="mt-2 text-base text-slate-700">
+        Hold a pointer on a box to see other ways to do that job.
+      </p>
+      <p class="mt-2 text-base text-slate-700">
+        The list is not a ranking.
+      </p>
+      <div class="mt-6 overflow-x-auto">
+        <div
+          id="component-map"
+          class="relative min-w-[40rem]"
+        >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 880 540"
+          class="block w-full text-slate-950"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect
+            x="96"
+            y="28"
+            width="760"
+            height="440"
+            fill="#ffffff"
+            stroke="#cbd5e1"
+          />
+          <line
+            x1="286"
+            y1="28"
+            x2="286"
+            y2="468"
+            stroke="#e2e8f0"
+          />
+          <line
+            x1="476"
+            y1="28"
+            x2="476"
+            y2="468"
+            stroke="#e2e8f0"
+          />
+          <line
+            x1="666"
+            y1="28"
+            x2="666"
+            y2="468"
+            stroke="#e2e8f0"
+          />
+          <text
+            x="191"
+            y="492"
+            text-anchor="middle"
+            fill="#0f172a"
+            font-size="13"
+            font-family="ui-sans-serif, system-ui, sans-serif"
+          >Genesis</text>
+          <text
+            x="381"
+            y="492"
+            text-anchor="middle"
+            fill="#0f172a"
+            font-size="13"
+            font-family="ui-sans-serif, system-ui, sans-serif"
+          >Custom</text>
+          <text
+            x="571"
+            y="492"
+            text-anchor="middle"
+            fill="#0f172a"
+            font-size="13"
+            font-family="ui-sans-serif, system-ui, sans-serif"
+          >Product</text>
+          <text
+            x="761"
+            y="492"
+            text-anchor="middle"
+            fill="#0f172a"
+            font-size="13"
+            font-family="ui-sans-serif, system-ui, sans-serif"
+          >Commodity</text>
+          <text
+            x="16"
+            y="48"
+            fill="#0f172a"
+            font-size="13"
+            font-family="ui-sans-serif, system-ui, sans-serif"
+          >Visible</text>
+          <text
+            x="16"
+            y="460"
+            fill="#0f172a"
+            font-size="13"
+            font-family="ui-sans-serif, system-ui, sans-serif"
+          >Behind</text>
+          <g
+            stroke="#64748b"
+            fill="none"
+          >
+            <line x1="620" y1="76" x2="430" y2="100" />
+            <line x1="430" y1="132" x2="260" y2="168" />
+            <line x1="430" y1="132" x2="600" y2="168" />
+            <line x1="600" y1="200" x2="182" y2="248" />
+            <line x1="600" y1="200" x2="322" y2="248" />
+            <line x1="600" y1="200" x2="462" y2="248" />
+            <line x1="600" y1="200" x2="602" y2="248" />
+            <line x1="600" y1="200" x2="742" y2="248" />
+            <line x1="322" y1="280" x2="480" y2="340" />
+            <line x1="462" y1="280" x2="260" y2="340" />
+            <line x1="182" y1="280" x2="755" y2="340" />
+            <line x1="602" y1="280" x2="755" y2="340" />
+            <line x1="742" y1="280" x2="755" y2="340" />
+            <line x1="600" y1="200" x2="570" y2="412" />
+            <line x1="640" y1="428" x2="700" y2="428" />
+          </g>
+        </svg>
+        <div
+          class="absolute inset-0"
+          aria-hidden="true"
+        >
+          {% for node in page.map_nodes %}
+          <div
+            class="map-node"
+            style="left: {{ node.left }}; top: {{ node.top }}; width: {{ node.width }}; height: {{ node.height }}; background: {{ node.fill }};"
+          >
+            <span>{{ node.label }}</span>
+            <div
+              class="map-tip {{ node.tip }} {{ node.align }}"
+            >
+              <p
+                class="map-tip-title"
+              >
+                Other options
+              </p>
+              <ul
+                class="map-options"
+              >
+                {% for option in node.options %}
+                <li>{{ option }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-slate-700">
+        Peach is written for one city.
+        Blue is the shared component layer.
+        Green is already ordinary.
+      </p>
+    </section>
+
+    <section aria-labelledby="chain-heading">
+      <h2
+        id="chain-heading"
+        class="text-2xl font-bold tracking-tight text-slate-950"
+      >
+        The chain
+      </h2>
+      <p class="mt-2 text-base text-slate-700">
+        Positions are a first guess, so the dependence is visible.
+        They are not a measurement.
+      </p>
+      <div
+        class="mt-4 overflow-x-auto"
+        tabindex="0"
+        role="region"
+        aria-label="Component chain"
+      >
+        <table
+          id="component-chain"
+          class="min-w-full text-left text-base"
+        >
+          <thead>
+            <tr class="border-b border-slate-300">
+              <th
+                scope="col"
+                class="py-3 pr-6 font-bold text-slate-950"
+              >
+                Component
+              </th>
+              <th
+                scope="col"
+                class="py-3 pr-6 font-bold text-slate-950"
+              >
+                Where it sits
+              </th>
+              <th
+                scope="col"
+                class="py-3 pr-6 font-bold text-slate-950"
+              >
+                It depends on
+              </th>
+              <th
+                scope="col"
+                class="py-3 font-bold text-slate-950"
+              >
+                Other options
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {% for node in page.map_nodes %}
+            {% assign node_name = node.name | default: node.label %}
+            <tr
+              {% if node.row_id %}id="{{ node.row_id }}"{% endif %}
+            >
+              <th
+                scope="row"
+                class="py-3 pr-6 font-bold text-slate-950"
+              >
+                {{ node_name }}
+              </th>
+              <td class="py-3 pr-6 text-slate-800">{{ node.where }}</td>
+              <td class="py-3 pr-6 text-slate-800">{{ node.depends }}</td>
+              <td class="py-3 text-slate-950">
+                <ul
+                  class="map-options"
+                >
+                  {% for option in node.options %}
+                  <li>{{ option }}</li>
+                  {% endfor %}
+                </ul>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-base text-slate-800">
+        A city website needs services, departments, and a government page.
+        The needs are common everywhere, so the pages are a commodity.
+        This set keeps the data objects and the page components for a city to reuse.
+        <a
+          href="https://idealville.org/"
+          class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+        >Idealville</a>
+        is the city that publishes them.
+        <a
+          href="/calendar"
+          class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+        >Calendar</a>
+        stays as sample content a component can render.
+      </p>
+      <p class="mt-4">
+        <a
+          href="/components/"
+          class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+        >All components</a>
+      </p>
+    </section>
+  </div>
+  <style>
+    #component-map {
+      position: relative;
+      container-type: inline-size;
+    }
+    #component-map > div {
+      position: absolute;
+      inset: 0;
+    }
+    #component-map .map-node {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      border: 1px solid #0f172a;
+      border-radius: 6px;
+      color: #0f172a;
+      font-size: 1.477cqw;
+      line-height: 1.1;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #component-map .map-node:hover {
+      z-index: 20;
+    }
+    #component-map .map-tip {
+      display: none;
+      position: absolute;
+      z-index: 21;
+      box-sizing: border-box;
+      width: 28cqw;
+      padding: 0.55em 0.7em 0.65em;
+      border: 1px solid #0f172a;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1.25cqw;
+      line-height: 1.35;
+      text-align: left;
+      white-space: normal;
+    }
+    #component-map .map-node:hover .map-tip {
+      display: block;
+    }
+    #component-map.map-tips-off .map-tip {
+      display: none;
+    }
+    #component-map .map-tip.below {
+      top: 100%;
+      margin-top: 0.6cqw;
+    }
+    #component-map .map-tip.above {
+      bottom: 100%;
+      margin-bottom: 0.6cqw;
+    }
+    #component-map .map-tip.center {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #component-map .map-tip.start {
+      left: 0;
+    }
+    #component-map .map-tip.end {
+      right: 0;
+    }
+    .map-tip-title {
+      margin: 0;
+      font-weight: 700;
+    }
+    .map-options {
+      margin: 0.35em 0 0;
+      padding-left: 1.15em;
+      list-style: disc;
+      color: #0f172a;
+    }
+  </style>
+  <script>
+    (function () {
+      var map = document.getElementById("component-map");
+      if (!map) return;
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") map.classList.add("map-tips-off");
+      });
+      map.addEventListener("pointerleave", function () {
+        map.classList.remove("map-tips-off");
+      });
+    })();
+  </script>
+</main>

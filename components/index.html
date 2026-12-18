@@ -10,7 +10,23 @@ permalink: /components/
     <div class="mx-auto max-w-7xl px-6 py-14 lg:px-8 lg:py-20">
       <p class="text-sm font-bold uppercase tracking-widest text-slate-200">Design system</p>
       <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Modular City UI components</h1>
-      <p class="mt-5 max-w-3xl text-lg text-slate-200">Reusable Jekyll includes for common municipal website interactions. These components are visible, static-first, and ready to connect to backend services later.</p>
+      <p class="mt-5 max-w-3xl text-lg text-slate-200">
+        Reusable pieces for a city website.
+        The sample city that runs them is
+        <a
+          href="https://idealville.org/"
+          class="font-bold text-white underline underline-offset-4 hover:text-slate-200"
+        >Idealville</a>.
+        The needs a person brings are on
+        <a
+          href="/needs/"
+          class="font-bold text-white underline underline-offset-4 hover:text-slate-200"
+        >User needs</a>.
+        The map, the calendar, meetings, 311, the beta catalog, and the blog are components.
+        Sign-in is a pattern a city places on its own site.
+        A .json address is the same facts, written for a program.
+        None of these are places in the header.
+      </p>
     </div>
   </section>
 
@@ -38,6 +54,308 @@ permalink: /components/
           </dl>
         </article>
         {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="py-14 sm:py-20"
+    aria-labelledby="also-components"
+  >
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2
+          id="also-components"
+          class="text-3xl font-bold tracking-tight text-slate-950"
+        >
+          Also components
+        </h2>
+        <p class="mt-4 text-lg text-slate-800">
+          The calendar and the meetings list are in the gallery above.
+          The map, 311, and the beta catalog sit with them.
+        </p>
+      </div>
+      <ul class="mt-8 grid gap-5 md:grid-cols-2">
+        <li
+          id="component-map"
+          class="rounded-xl border border-slate-200 bg-white p-6"
+        >
+          <h3 class="text-xl font-bold text-slate-950">
+            <a
+              href="/map/"
+              class="underline decoration-slate-400 underline-offset-4 hover:text-primary-700"
+            >Component map</a>
+          </h3>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            A draft of how the parts depend on each other.
+            Further right means more ordinary, and shared by many cities.
+          </p>
+        </li>
+        <li
+          id="component-311"
+          class="rounded-xl border border-slate-200 bg-white p-6"
+        >
+          <h3 class="text-xl font-bold text-slate-950">
+            <a
+              href="/311/"
+              class="underline decoration-slate-400 underline-offset-4 hover:text-primary-700"
+            >311</a>
+          </h3>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            A form for telling the city about a problem.
+            Idealville publishes the same job.
+          </p>
+        </li>
+        <li
+          id="component-blog"
+          class="rounded-xl border border-slate-200 bg-white p-6"
+        >
+          <h3 class="text-xl font-bold text-slate-950">
+            <a
+              href="/blog"
+              class="underline decoration-slate-400 underline-offset-4 hover:text-primary-700"
+            >Blog</a>
+          </h3>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            A blog is the list.
+            A post is one story.
+            An author is the byline.
+            A tag is a word that groups posts.
+          </p>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            Idealville publishes its news at
+            <a
+              href="https://idealville.org/blog"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >idealville.org/blog</a>.
+          </p>
+        </li>
+        <li
+          id="component-beta"
+          class="rounded-xl border border-slate-200 bg-white p-6 md:col-span-2"
+        >
+          <h3 class="text-xl font-bold text-slate-950">
+            <a
+              href="/beta/"
+              class="underline decoration-slate-400 underline-offset-4 hover:text-primary-700"
+            >Beta catalog</a>
+          </h3>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            A search over the service list.
+            It was started as a preview that opens with “What do you need to do?”
+          </p>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            The needs themselves are on
+            <a
+              href="/needs/"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >User needs</a>.
+            This page is the catalog component, not a second website.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section
+    id="json-addresses"
+    class="scroll-mt-24 border-y border-slate-200 bg-white py-14 sm:py-20"
+    aria-labelledby="json-addresses-heading"
+  >
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2
+          id="json-addresses-heading"
+          class="text-3xl font-bold tracking-tight text-slate-950"
+        >
+          A .json address
+        </h2>
+        <p class="mt-4 text-lg text-slate-800">
+          A person reads a page.
+        </p>
+        <p class="mt-3 text-lg text-slate-800">
+          A program reads the same facts at an address that ends in .json.
+        </p>
+        <p class="mt-3 text-lg text-slate-800">
+          The filename is the pattern.
+          Opening one shows the file, which is why it is not a link in the header.
+        </p>
+      </div>
+      <ul class="mt-8 max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+        <li class="py-4">
+          <p class="font-bold text-slate-950">
+            Civic data
+          </p>
+          <p class="mt-1 text-slate-800">
+            The jurisdiction, its agencies, and its services.
+          </p>
+          <p class="mt-2">
+            <a
+              href="/civic-data.json"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >civic-data.json</a>
+          </p>
+        </li>
+        <li class="py-4">
+          <p class="font-bold text-slate-950">
+            Data catalog
+          </p>
+          <p class="mt-1 text-slate-800">
+            A list of those files, in the Project Open Data shape.
+          </p>
+          <p class="mt-2">
+            <a
+              href="/data.json"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >data.json</a>
+          </p>
+        </li>
+        <li class="py-4">
+          <p class="font-bold text-slate-950">
+            Service catalog
+          </p>
+          <p class="mt-1 text-slate-800">
+            The list the beta catalog searches.
+          </p>
+          <p class="mt-2">
+            <a
+              href="/service-catalog.json"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >service-catalog.json</a>
+          </p>
+        </li>
+        <li class="py-4">
+          <p class="font-bold text-slate-950">
+            Meetings
+          </p>
+          <p class="mt-1 text-slate-800">
+            The same meetings as the
+            <a
+              href="/meetings/"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >meetings page</a>.
+          </p>
+          <p class="mt-2">
+            <a
+              href="/meetings-data.json"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >meetings-data.json</a>
+          </p>
+        </li>
+        <li class="py-4">
+          <p class="font-bold text-slate-950">
+            311 request types
+          </p>
+          <p class="mt-1 text-slate-800">
+            The kinds of problem the
+            <a
+              href="/311/"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >311 form</a>
+            can take.
+          </p>
+          <p class="mt-2">
+            <a
+              href="/open311-services.json"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >open311-services.json</a>
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section
+    class="border-y border-slate-200 bg-slate-50 py-14 sm:py-20"
+    aria-labelledby="commodity-pages"
+  >
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-primary-800">
+          Commodity
+        </p>
+        <h2
+          id="commodity-pages"
+          class="mt-3 text-3xl font-bold tracking-tight text-slate-950"
+        >
+          Pages every city needs
+        </h2>
+        <p class="mt-4 text-lg text-slate-800">
+          A city website needs a way to get something done, a way to see who does the work, and a way to see who was elected.
+        </p>
+        <p class="mt-3 text-lg text-slate-800">
+          Those needs are common everywhere.
+        </p>
+        <p class="mt-3 text-lg text-slate-800">
+          The pages are a commodity, so a city reuses the same data objects and page components.
+        </p>
+        <p class="mt-3 text-lg text-slate-800">
+          <a
+            href="https://idealville.org/"
+            class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+          >Idealville</a>
+          is the city that publishes them.
+        </p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 class="text-xl font-bold text-slate-950">
+            Services
+          </h3>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            The jobs a person is trying to get done.
+          </p>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            Data object:
+            <code class="text-xs">_data/services.json</code>.
+            Page component:
+            <code class="text-xs">_layouts/service.html</code>.
+          </p>
+          <p class="mt-4">
+            <a
+              href="https://idealville.org/services"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >See services on Idealville</a>
+          </p>
+        </article>
+        <article class="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 class="text-xl font-bold text-slate-950">
+            Departments
+          </h3>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            Who a person meets while doing a job.
+          </p>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            Data object:
+            <code class="text-xs">_data/departments.json</code>.
+            Page component:
+            <code class="text-xs">_layouts/department.html</code>.
+          </p>
+          <p class="mt-4">
+            <a
+              href="https://idealville.org/departments"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >See departments on Idealville</a>
+          </p>
+        </article>
+        <article class="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 class="text-xl font-bold text-slate-950">
+            Government
+          </h3>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            Who was elected, and who was appointed to the work.
+          </p>
+          <p class="mt-3 text-sm/6 text-slate-700">
+            Data object: officials and agencies in
+            <code class="text-xs">_data/civic.json</code>.
+          </p>
+          <p class="mt-4">
+            <a
+              href="https://idealville.org/government"
+              class="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-600"
+            >See government on Idealville</a>
+          </p>
+        </article>
       </div>
     </div>
   </section>
